@@ -12,5 +12,9 @@ void main() {
     test('returns the number for a single value', () {
       expect(calc.add('1'), equals(1));
     });
+
+    test('sums two comma-separated numbers', () {
+      expect(calc.add('1,5'), equals(6));
+    });
   });
 }
