@@ -7,9 +7,17 @@ class StringCalculator {
 
     if (numbers.startsWith('//')) {
       final headerEnd = numbers.indexOf('\n');
-      final delimiter = numbers.substring(2, headerEnd);
-      pattern = RegExp.escape(delimiter);
+      final delimiterSpec = numbers.substring(2, headerEnd);
       body = numbers.substring(headerEnd + 1);
+
+      if (delimiterSpec.startsWith('[')) {
+        final matches = RegExp(r'\[(.*?)\]').allMatches(delimiterSpec);
+        final delimiters =
+            matches.map((m) => RegExp.escape(m.group(1)!)).toList();
+        pattern = delimiters.join('|');
+      } else {
+        pattern = RegExp.escape(delimiterSpec);
+      }
     }
 
     final parts = body.split(RegExp(pattern));
