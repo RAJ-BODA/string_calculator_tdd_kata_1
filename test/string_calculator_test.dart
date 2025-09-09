@@ -43,5 +43,9 @@ void main() {
     test('supports delimiters of any length', () {
       expect(calc.add('//[***]\n1***2***3'), equals(6));
     });
+
+    test('supports multiple delimiters', () {
+      expect(calc.add('//[*][%]\n1*2%3'), equals(6));
+    });
   });
 }
