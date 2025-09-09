@@ -20,5 +20,9 @@ void main() {
     test('sums any amount of numbers', () {
       expect(calc.add('1,2,3,4,5'), equals(15));
     });
+
+    test('handles newlines between numbers', () {
+      expect(calc.add('1\n2,3'), equals(6));
+    });
   });
 }
