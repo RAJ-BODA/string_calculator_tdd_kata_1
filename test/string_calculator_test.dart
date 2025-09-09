@@ -16,5 +16,9 @@ void main() {
     test('sums two comma-separated numbers', () {
       expect(calc.add('1,5'), equals(6));
     });
+
+    test('sums any amount of numbers', () {
+      expect(calc.add('1,2,3,4,5'), equals(15));
+    });
   });
 }
