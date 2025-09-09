@@ -28,5 +28,12 @@ void main() {
     test('supports custom delimiter with header', () {
       expect(calc.add('//;\n1;2'), equals(3));
     });
+
+    test('throws exception for negative numbers and lists them', () {
+      expect(
+          () => calc.add('1,-2,3,-5'),
+          throwsA(predicate((e) =>
+              e.toString().contains('negative numbers not allowed -2,-5'))));
+    });
   });
 }
