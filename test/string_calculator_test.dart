@@ -2,13 +2,15 @@ import 'package:test/test.dart';
 import 'package:string_calculator/string_calculator.dart';
 
 void main() {
-  final calc = StringCalculator();
+  group('StringCalculator.add', () {
+    final calc = StringCalculator();
 
-  test('returns 0 for empty string', () {
-    expect(calc.add(''), equals(0));
-  });
+    test('returns 0 for empty string', () {
+      expect(calc.add(''), equals(0));
+    });
 
-  test('returns the number for a single value', () {
-    expect(calc.add('1'), equals(1));
+    test('returns the number for a single value', () {
+      expect(calc.add('1'), equals(1));
+    });
   });
 }
