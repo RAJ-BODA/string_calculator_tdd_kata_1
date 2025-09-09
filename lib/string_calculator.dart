@@ -15,6 +15,11 @@ class StringCalculator {
     final parts = body.split(RegExp(pattern));
     final values = parts.map(int.parse).toList();
 
+    final negatives = values.where((v) => v < 0).toList();
+    if (negatives.isNotEmpty) {
+      throw Exception('negative numbers not allowed ${negatives.join(',')}');
+    }
+
     return values.reduce((a, b) => a + b);
   }
 }
