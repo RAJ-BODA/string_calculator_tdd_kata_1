@@ -13,7 +13,7 @@ class StringCalculator {
     }
 
     final parts = body.split(RegExp(pattern));
-    final values = parts.map(int.parse).toList();
+    final values = parts.map(int.parse).where((v) => v <= 1000).toList();
 
     final negatives = values.where((v) => v < 0).toList();
     if (negatives.isNotEmpty) {
