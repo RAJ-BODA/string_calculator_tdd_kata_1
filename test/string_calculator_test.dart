@@ -24,5 +24,9 @@ void main() {
     test('handles newlines between numbers', () {
       expect(calc.add('1\n2,3'), equals(6));
     });
+
+    test('supports custom delimiter with header', () {
+      expect(calc.add('//;\n1;2'), equals(3));
+    });
   });
 }
